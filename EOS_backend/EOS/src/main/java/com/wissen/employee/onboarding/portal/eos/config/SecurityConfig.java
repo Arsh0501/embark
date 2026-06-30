@@ -69,7 +69,14 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth ->
                         auth
-                                .requestMatchers("/api/auth/**", "/api/esignature/webhook", "/actuator/health")
+                                .requestMatchers(
+                                        "/api/auth/**",
+                                        "/api/esignature/webhook",
+                                        "/actuator/health",
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html",
+                                        "/v3/api-docs/**",
+                                        "/v3/api-docs.yaml")
                                 .permitAll()
                                 .anyRequest().authenticated()
                 )
