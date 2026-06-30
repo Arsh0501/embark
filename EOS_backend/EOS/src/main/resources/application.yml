@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: EOS
+
+  devtools:
+    restart:
+      # Wait until file changes settle before restarting, so DevTools never
+      # restarts mid-compile (which intermittently caused "no EmployeeService
+      # bean" / APPLICATION FAILED TO START errors).
+      poll-interval: 2s
+      quiet-period: 1s
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eos_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  mail:
+    from: ${MAIL_FROM:noreply@eos.local}
+    host: ${MAIL_HOST:smtp.mailtrap.io}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope: email, profile
+          github:
+            client-id: ${GITHUB_CLIENT_ID:your-github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:your-github-client-secret}
+            scope: user:email, read:user
+
+# NOTE: the values below are LOCAL DEV defaults. In production, override every
+# secret via environment variables (DB_PASSWORD, JWT_SECRET, MAIL_*, ADMIN_*).
+jwt:
+  secret: ${JWT_SECRET:ZW9zU2VjcmV0S2V5Rm9ySnd0QXV0aGVudGljYXRpb24xMjM0NTY=}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# Default admin, seeded on startup if it doesn't already exist.
+# Override these via env vars (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME) in production.
+app:
+  admin:
+    name: ${ADMIN_NAME:Admin User}
+    email: ${ADMIN_EMAIL:admin@eos.com}
+    password: ${ADMIN_PASSWORD:Admin@123}
+
+logging:
+  level:
+    org.springframework.security: ${SECURITY_LOG_LEVEL:INFO}

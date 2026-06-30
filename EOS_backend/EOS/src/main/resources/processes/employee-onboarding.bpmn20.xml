@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<definitions
+        xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:flowable="http://flowable.org/bpmn"
+        targetNamespace="Examples">
+
+  <process
+          id="employeeOnboardingProcess"
+          name="Employee Onboarding Process"
+          isExecutable="true">
+
+    <startEvent id="startEvent" name="Start Onboarding" />
+
+    <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="hrReviewTask" />
+
+    <userTask
+            id="hrReviewTask"
+            name="HR Review"
+            flowable:candidateGroups="admin,hr">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${taskAssignmentListener}" />
+      </extensionElements>
+    </userTask>
+
+    <sequenceFlow id="flow2" sourceRef="hrReviewTask" targetRef="documentVerificationTask" />
+
+    <userTask
+            id="documentVerificationTask"
+            name="Document Verification"
+            flowable:candidateGroups="admin,hr">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${taskAssignmentListener}" />
+      </extensionElements>
+    </userTask>
+
+    <sequenceFlow id="flow3" sourceRef="documentVerificationTask" targetRef="managerApprovalTask" />
+
+    <userTask
+            id="managerApprovalTask"
+            name="Manager Approval"
+            flowable:candidateGroups="admin,hr">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${taskAssignmentListener}" />
+      </extensionElements>
+    </userTask>
+
+    <sequenceFlow id="flow4" sourceRef="managerApprovalTask" targetRef="endEvent" />
+
+    <endEvent id="endEvent" name="Onboarding Completed" />
+
+  </process>
+
+</definitions>

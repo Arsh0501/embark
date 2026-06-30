@@ -1,0 +1,46 @@
+version: '3'
+
+services:
+
+  postgres:
+
+    image: postgres:latest
+
+    container_name: flowable-postgres
+
+    environment:
+
+      POSTGRES_DB: flowable
+
+      POSTGRES_USER: postgres
+
+      POSTGRES_PASSWORD: admin
+
+    ports:
+      - "5432:5432"
+
+  flowable-ui:
+
+    image: flowable/flowable-ui:latest
+
+    container_name: flowable-ui
+
+    ports:
+      - "8081:8080"
+
+    environment:
+
+      FLOWABLE_COMMON_APP_IDM-ADMIN_USER: admin
+
+      FLOWABLE_COMMON_APP_IDM-ADMIN_PASSWORD: test
+
+      FLOWABLE_COMMON_APP_IDM-ADMIN_EMAIL: admin@flowable.com
+
+      FLOWABLE_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flowable
+
+      FLOWABLE_DATASOURCE_USERNAME: postgres
+
+      FLOWABLE_DATASOURCE_PASSWORD: admin
+
+    depends_on:
+      - postgres

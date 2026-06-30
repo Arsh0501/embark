@@ -1,0 +1,187 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "tailwindcss";
+
+/* ===================================================================
+   EOS DESIGN TOKENS
+   Pantone 649–655 cool-blue → navy family.
+   Semantic tokens auto-switch between light/dark via the `.dark` class.
+   Use the generated utilities everywhere (bg-surface, text-ink,
+   border-line, bg-brand, text-muted, …) instead of hard-coded hex,
+   so every page themes consistently from this single source.
+   =================================================================== */
+
+@theme inline {
+  /* Raw Pantone ramp (available as bg-p649 … bg-p655 if ever needed) */
+  --color-p649: #dbe2e9;
+  --color-p650: #ced9e5;
+  --color-p651: #a7bcd6;
+  --color-p652: #7d9bc1;
+  --color-p653: #326295;
+  --color-p654: #003a70;
+  --color-p655: #002554;
+
+  /* Semantic surfaces */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+
+  /* Lines / borders */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* Text */
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  /* Brand / accent */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  /* Typography */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+
+  /* Radii — standardized, modern-minimal (no more rounded-[32px]) */
+  --radius-xl: 0.875rem;  /* 14px */
+  --radius-2xl: 1rem;     /* 16px */
+  --radius-3xl: 1.25rem;  /* 20px */
+}
+
+/* ---------- LIGHT THEME ---------- */
+/* Tasko-inspired: warm off-white canvas, white cards, deep confident blue brand. */
+:root {
+  --bg: #f4f4ef;
+  --surface: #ffffff;
+  --elevated: #f0efe9;
+
+  --line: #e6e4db;
+  --line-strong: #d7d4c9;
+
+  --ink: #16233a;
+  --muted: #69727f;
+
+  --brand: #1e4fa3;
+  --brand-hover: #173e80;
+  --brand-soft: #e7eef9;
+  --on-brand: #ffffff;
+  --accent: #1e4fa3;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fdebd0;
+  --danger: #dc2626;
+  --danger-soft: #fde7e7;
+
+  /* Textured background layers (subtle depth, not flat) */
+  --dot: rgba(22, 35, 58, 0.05);
+  --glow-1: rgba(30, 79, 163, 0.06);
+  --glow-2: rgba(30, 79, 163, 0.04);
+
+  color-scheme: light;
+}
+
+/* ---------- DARK THEME ---------- */
+.dark {
+  --bg: #07182b;
+  --surface: #0e2238;
+  --elevated: #16304b;
+
+  --line: #1e3a57;
+  --line-strong: #2a4a6b;
+
+  --ink: #e8eef6;
+  --muted: #94aac6;
+
+  --brand: #3b7bd6;
+  --brand-hover: #5790df;
+  --brand-soft: #15304e;
+  --on-brand: #ffffff;
+  --accent: #84b3e6;
+
+  --success: #4ade80;
+  --success-soft: #0c2e1c;
+  --warning: #fb923c;
+  --warning-soft: #3a2410;
+  --danger: #f87171;
+  --danger-soft: #3a1717;
+
+  --dot: rgba(148, 170, 198, 0.06);
+  --glow-1: rgba(79, 143, 208, 0.10);
+  --glow-2: rgba(37, 99, 168, 0.10);
+
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth, scoped theme transitions (colors only — never layout) */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease,
+    fill 0.2s ease;
+}
+
+/* Textured app background — a faint dot grid + soft corner glows give the
+   page depth so it reads as a designed product, not a flat template. */
+.app-surface {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0),
+    radial-gradient(900px 520px at 100% -8%, var(--glow-1), transparent 70%),
+    radial-gradient(780px 520px at -8% 108%, var(--glow-2), transparent 70%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Tasteful, themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  background-clip: padding-box;
+}
